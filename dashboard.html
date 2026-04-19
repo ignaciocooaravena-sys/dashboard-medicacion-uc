@@ -850,6 +850,38 @@ function updateComparisonSection() {
 
   sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+  
+// ═══════════════════════════════════════════════
+// CARGA DE DATOS DESDE GOOGLE SHEETS (2026)
+// ═══════════════════════════════════════════════
+var SHEETS_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRoPbx-trOl6acn43JzFcYqieVNBodvfWv05MlDNHEZC08vW_qt7SlE0fGIQBYGSgDu7ebuDxe1/pub?gid=0&single=true&output=csv';
+
+function loadSheetsData() {
+  var btn = document.getElementById('btn-sync-sheets');
+  if(btn){ btn.textContent = '⟳ Cargando...'; btn.disabled = true; }
+  fetch(SHEETS_CSV_URL)
+    .then(function(r){ return r.text(); })
+    .then(function(csv){
+      var lines = csv.split('\n').filter(function(l){ return l.trim(); });
+      if(lines.length < 2){ if(btn){ btn.textContent = '⟳ Actualizar datos Sheets'; btn.disabled=false; } return; }
+      DATA_2026 = [];
+      for(var i=1;i<lines.length;i++){
+        var cols = lines[i].split(',').map(function(c){ return c.replace(/^"|"$/g,'').trim(); });
+        if(!cols[0]) continue;
+        DATA_2026.push({ year:2026, m:cols[0]||'', c:cols[1]||'', s:cols[2]||'No informa', te:cols[3]||'', nd:cols[4]||'', e:cols[5]||'', er:cols[6]||'', ca:cols[7]||'', tm:cols[8]||'', mar:cols[9]||'No MAR', med:cols[10]||'', ah:cols[11]||'', pi:cols[12]||'No' });
+      }
+      document.getElementById('records-2026-count').textContent = DATA_2026.length + ' registro' + (DATA_2026.length!==1?'s':'') + ' 2026 cargado' + (DATA_2026.length!==1?'s':'') + ' desde Sheets';
+      updateComparisonSection();
+      if(btn){ btn.textContent = '✓ ' + DATA_2026.length + ' registros cargados'; btn.style.background='#059669'; setTimeout(function(){ btn.textContent='⟳ Actualizar datos Sheets'; btn.style.background=''; btn.disabled=false; },3000); }
+    })
+    .catch(function(err){
+      console.error('Error cargando Sheets:',err);
+      if(btn){ btn.textContent = '⚠ Error - Reintentar'; btn.disabled=false; }
+    });
+}
+
+// Auto-cargar al iniciar
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(loadSheetsData, 1500); });
 </script>
 </body>
 </html>
