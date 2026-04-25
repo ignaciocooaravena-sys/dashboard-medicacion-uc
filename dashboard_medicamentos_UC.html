@@ -587,7 +587,7 @@ function closePreview(){
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePreview();});
 
 /* ── DOCS ── */
-var STORE_KEY='med-docs-v1';var MAX_SZ=15*1024*1024;
+bUILTIN_DOCS.push({"name":"Gu\u00eda Medicamentos Inyectables \u2014 Parte 3","filename":"MEDICAMENTOS-INYECTABLES-parte-3.pdf","size":0,"data":"","desc":"F\u00e1rmacos V-Z: Vitamina B Complejo, Voriconazol, Zidovudina. Secci\u00f3n Electrolitos y Anexos. PDF disponible al subirlo al repositorio."});var STORE_KEY='med-docs-v1';var MAX_SZ=15*1024*1024;
 function loadDocs(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||'[]');}catch(e){return[];}}
 function saveDocs(d){try{localStorage.setItem(STORE_KEY,JSON.stringify(d));}catch(e){toast('Almacenamiento lleno.','err');}}
 function fmtSz(b){if(b<1024)return b+'B';if(b<1048576)return(b/1024).toFixed(1)+'KB';return(b/1048576).toFixed(1)+'MB';}
